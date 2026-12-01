@@ -1,5 +1,6 @@
 package irrgarten;
 import java.util.Random;
+import java.util.ArrayList;
 /**
  * @authors Alvaro Perez Sanchez y Adrian Hernando Leal 
  */
@@ -120,6 +121,24 @@ public class Dice {
      */
     public static boolean discardElement(int usesLeft){
         return generator.nextInt(MAX_USES)>=usesLeft;
+    }
+
+    /**
+     * @brief   Devuelve la direccion de movimiento preferente con una probabilidad
+     *          proporcional al valor de inteligencia suministrado. Si no genera como resultado la direccion 
+     *          indicada por el primer parametro, se elegira al azar una de las validas.
+     * @param preference    movimiento preferente
+     * @param validMoves    array list de movimientos validos
+     * @param intelligence  inteligencia suministrada
+     * @return  direccion de movimiento preferente con una probabilidad proporcional al valor de inteligencia suministrado
+     */
+    public static Directions nextStep(Directions preference, ArrayList<Directions> validMoves, float intelligence){
+        if (generator.nextFloat()*MAX_INTELLIGENCE <= intelligence ){
+            return validMoves.get(1);
+        } else {
+            return preference;
+        }
+        
     }
     
 }

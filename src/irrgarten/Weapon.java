@@ -3,15 +3,16 @@ package irrgarten;
 /**
  * @authors Alvaro Perez Sanchez y Adrian Hernando Leal 
  */
-public class Weapon {
+public class Weapon extends CombatElement{
     private float power;
     private int uses;
 
-    public Weapon(float power, int uses) {
-        this.power = power;
-        this.uses = uses;
+    //actualizada con herencia 
+    public Weapon(float _power, int _uses){
+        super(_power, _uses);
     }
 
+    //Dejar, pero en CombatElement
     public float attack() {
         if (uses > 0) {
             uses--;
@@ -21,10 +22,7 @@ public class Weapon {
     }
  
     public String toString() {
-       return "W[" + power + ", " + uses + "]";
+       return "W" + super.toString();
     }
 
-    public boolean discard() {
-        return Dice.discardElement(uses);
-    }
 }
