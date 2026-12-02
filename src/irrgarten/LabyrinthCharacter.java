@@ -62,14 +62,12 @@ public abstract class LabyrinthCharacter {
     
     @Override 
     public String toString(){
-        return "{" +
-                "\nNombre = " + this.name +
+        return  "\nNombre = " + this.name +
                 "\nInteligencia = " + this.intelligence + 
                 "\nFuerza = " + this.strength + 
                 "\nVida = " + this.health + 
                 "\nFila = " + this.row + 
-                "\nColumna = " + this.col + 
-                "\n}\n";
+                "\nColumna = " + this.col;
     }
 
     protected void gotWounded(){

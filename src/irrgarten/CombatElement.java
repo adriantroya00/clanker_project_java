@@ -17,7 +17,7 @@ public abstract class CombatElement {
             uses--;
             return effect;
         }
-        return 0;
+        return 0.0f;
     }
 
     public boolean discard(){

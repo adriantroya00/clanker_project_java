@@ -104,7 +104,7 @@ public class Player extends LabyrinthCharacter{
             escudos += sh + " ";
         }
 
-        return  "Jugador " + super.toString() + 
+        return  "Jugador {" + super.toString() + 
                 "\nNumero = " + this.number +
                 "\nHits Consecutivos = " + this.consecutiveHits +
                 "\nArmas = " + armas + //probar con weapons

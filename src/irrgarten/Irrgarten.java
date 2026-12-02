@@ -4,7 +4,6 @@
  */
 package irrgarten;
 
-import irrgarten.Game;
 import irrgarten.UI.TextUI;
 import irrgarten.controller.Controller;
 

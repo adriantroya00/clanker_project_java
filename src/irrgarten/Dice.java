@@ -133,10 +133,10 @@ public class Dice {
      * @return  direccion de movimiento preferente con una probabilidad proporcional al valor de inteligencia suministrado
      */
     public static Directions nextStep(Directions preference, ArrayList<Directions> validMoves, float intelligence){
-        if (generator.nextFloat()*MAX_INTELLIGENCE <= intelligence ){
-            return validMoves.get(1);
-        } else {
+        if (generator.nextFloat()*MAX_INTELLIGENCE < intelligence ){
             return preference;
+        } else {
+            return validMoves.get(generator.nextInt(validMoves.size()));
         }
         
     }

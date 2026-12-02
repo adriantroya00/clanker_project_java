@@ -30,7 +30,7 @@ public class Monster extends LabyrinthCharacter {
     
     @Override 
     public String toString() {
-        return "Monstruo " + super.toString();
+        return "Monstruo {" + super.toString() + "\n}";
     }
 }
 
