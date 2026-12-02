@@ -13,6 +13,8 @@ public class Player extends LabyrinthCharacter{
     private int consecutiveHits = 0;                    // golpes recibidos seguidos sin pararlos
     private ArrayList<Weapon> weapons;                  // arrays de armas y escudos
     private ArrayList<Shield> shields;
+    private WeaponCardDeck weaponCardDeck;
+    private ShieldCardDeck shieldCardDeck;
     
     //el nombre se debe inicializar como Player#numero
     public Player( char _number, float _intelligence, float _strength){
@@ -22,6 +24,8 @@ public class Player extends LabyrinthCharacter{
         this.consecutiveHits = 0;
         this.weapons = new ArrayList<>();
         this.shields = new ArrayList<>();
+        this.weaponCardDeck = new WeaponCardDeck();
+        this.shieldCardDeck = new ShieldCardDeck();
     }
 
     public Player(Player other){
@@ -30,6 +34,8 @@ public class Player extends LabyrinthCharacter{
         this.consecutiveHits = other.consecutiveHits;
         this.weapons = new ArrayList<>(other.weapons);
         this.shields = new ArrayList<>(other.shields);
+        this.weaponCardDeck = other.weaponCardDeck;
+        this.shieldCardDeck = other.shieldCardDeck;
     }
     
     public void resurrect() {
@@ -135,11 +141,11 @@ public class Player extends LabyrinthCharacter{
     }
 
     private Weapon newWeapon() {
-        return new Weapon(Dice.weaponPower(), Dice.usesLeft()); // se fabrica el objeto pidiendo al dado la potencia y usos
+        return weaponCardDeck.nextCard();
     }
 
     private Shield newShield() {
-        return new Shield(Dice.shieldPower(), Dice.usesLeft()); // se fabrica el objeto pidiendo al dado la defensa y usos
+        return shieldCardDeck.nextCard();
     }
  
     protected  float sumWeapons() {

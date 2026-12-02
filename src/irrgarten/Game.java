@@ -208,13 +208,15 @@ public class Game {
     }
 
     private void manageResurrection(){
-        boolean resurrect = Dice.resurrectPlayer(); // se pregunta al dado si el jugador revive
-
-        if (resurrect) {                            // si sí 
-            currentPlayer.resurrect();              // revive el jugador
-            logResurrected();                       // registramos revivir
-        } else {                                    // si no
-            logPlayerSkipTurn();                    // se pasa el turno
+        if (Dice.resurrectPlayer()) {                             
+            FuzzyPlayer fuzzy = new FuzzyPlayer(currentPlayer);
+            fuzzy.resurrect();
+            players.set(currentPlayerIndex, fuzzy);
+            labyrinth.replacePlayer(fuzzy);
+            currentPlayer = fuzzy;
+            logResurrected();
+        } else {                                    
+            logPlayerSkipTurn();                    
         }
     }
 

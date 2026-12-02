@@ -238,4 +238,22 @@ public class Labyrinth {
 
         return output;
     }
+
+    public void replacePlayer(Player player){
+        int row = player.getRow();
+        int col = player.getCol();
+
+        if(posOK(row, col)) {
+            players[row][col] = player;
+        }
+    }
+
+    //SOLO TESTP4
+    public Player getPlayerAt(int row, int col) {
+        if (posOK(row, col)) {
+            return players[row][col];
+        }
+
+        return null;
+    }
 }
